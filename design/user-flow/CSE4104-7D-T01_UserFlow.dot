@@ -1,0 +1,54 @@
+digraph F {
+graph [rankdir=TB, nodesep=0.35, ranksep=0.42, pad=0.4, splines=true, fontname="Helvetica", labelloc=t, labeljust=l, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2"><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="22"><B>User Flow Diagram: SimpliCI</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">How users move between the screens S01 to S17 (wireframes). Rectangles are screens, diamonds are decisions, rounded boxes are system actions. Three flows: User, Guest (shared link) and Admin.</FONT></TD></TR></TABLE>>, compound=true];
+node [fontname="Helvetica", fontsize=10, shape=box, style="rounded", color="#111827", margin="0.14,0.07"];
+edge [fontname="Helvetica-Oblique", fontsize=9, color="#374151", arrowsize=0.8];
+start [shape=circle, label="", width=0.22, style=filled, fillcolor="#111827"];
+end [shape=doublecircle, label="", width=0.2, style=filled, fillcolor="#111827"];
+subgraph cluster_user { label=<<B>A. User flow (student, patient, citizen)</B>>; style="dashed,rounded"; color="#6B7280"; fontname="Helvetica"; fontsize=11;
+S01 [shape=box, style="filled", fillcolor="#F3F4F6", label="S01 Landing page"];
+d1 [shape=diamond, style="filled", fillcolor="#E5E7EB", label="Has an\naccount?"];
+S03 [shape=box, style="filled", fillcolor="#F3F4F6", label="S03 Register"];
+S02 [shape=box, style="filled", fillcolor="#F3F4F6", label="S02 Login"];
+d2 [shape=diamond, style="filled", fillcolor="#E5E7EB", label="Credentials\nvalid and\nrole?"];
+S04 [shape=box, style="filled", fillcolor="#F3F4F6", label="S04 Dashboard"];
+S05 [shape=box, style="filled", fillcolor="#F3F4F6", label="S05 New document\n(upload or paste, domain,\nlanguage, level)"];
+d3 [shape=diamond, style="filled", fillcolor="#E5E7EB", label="Input\nvalid?"];
+S06 [shape=box, style="filled", fillcolor="#F3F4F6", label="S06 Processing\n(extract, simplify, save)"];
+d4 [shape=diamond, style="filled", fillcolor="#E5E7EB", label="AI call\nsucceeded?"];
+S17 [shape=box, style="filled,dashed", fillcolor="#FFFFFF", label="S17 Error state\n(Try again, 429, 502)"];
+S07 [shape=box, style="filled", fillcolor="#F3F4F6", label="S07 Result (split view)\nsummary, glossary, actions, alerts"];
+S08 [shape=box, style="filled", fillcolor="#F3F4F6", label="S08 Chat with document\n(cited, verified answers)"];
+S10 [shape=box, style="filled", fillcolor="#F3F4F6", label="S10 Share dialog\n(create or revoke link)"];
+a1 [label="Export PDF or\nGive feedback"];
+S09 [shape=box, style="filled", fillcolor="#F3F4F6", label="S09 History\n(search, open, delete)"];
+S12 [shape=box, style="filled", fillcolor="#F3F4F6", label="S12 Profile and settings\n(preferences, password, delete)"];
+start -> S01 -> d1; d1 -> S03 [label="No"]; d1 -> S02 [label="Yes"]; S03 -> S02 [label="registered"];
+S02 -> d2; d2 -> S02 [label="No: show error", constraint=false]; d2 -> S04 [label="Yes: User"];
+S04 -> S05; S04 -> S09; S04 -> S12; S05 -> d3; d3 -> S05 [label="No: inline error", constraint=false]; d3 -> S06 [label="Yes"];
+S06 -> d4; d4 -> S17 [label="No"]; S17 -> S05 [label="retry", constraint=false]; d4 -> S07 [label="Yes"];
+S07 -> S08; S07 -> S10; S07 -> a1; S09 -> S07 [label="open", constraint=false]; S08 -> S07 [label="switch tab", constraint=false];
+S12 -> S01 [label="delete account", constraint=false, style=dashed];
+S10 -> end; a1 -> end; S08 -> end;
+}
+subgraph cluster_guest { label=<<B>B. Guest flow (shared link)</B>>; style="dashed,rounded"; color="#6B7280"; fontname="Helvetica"; fontsize=11;
+g0 [shape=circle, label="", width=0.22, style=filled, fillcolor="#111827"];
+gl [label="Guest opens a share link"];
+gd [shape=diamond, style="filled", fillcolor="#E5E7EB", label="Link valid and\nnot expired?"];
+gE [shape=box, style="filled,dashed", fillcolor="#FFFFFF", label="S17 Link expired\nor not found message"];
+S11 [shape=box, style="filled", fillcolor="#F3F4F6", label="S11 Shared result\n(read only, no chat)"];
+gC [label="Sign up free (call to action)"];
+g1 [shape=doublecircle, label="", width=0.2, style=filled, fillcolor="#111827"];
+g0 -> gl -> gd; gd -> gE [label="No"]; gd -> S11 [label="Yes"]; S11 -> gC; gC -> S03 [lhead=cluster_user, style=dashed, label="register"]; gE -> g1; S11 -> g1;
+}
+subgraph cluster_admin { label=<<B>C. Admin flow</B>>; style="dashed,rounded"; color="#6B7280"; fontname="Helvetica"; fontsize=11;
+a0 [shape=circle, label="", width=0.22, style=filled, fillcolor="#111827"];
+aL [shape=box, style="filled", fillcolor="#F3F4F6", label="S02 Login (admin account)"];
+S13 [shape=box, style="filled", fillcolor="#F3F4F6", label="S13 Admin dashboard\n(usage, feedback overview)"];
+S14 [shape=box, style="filled", fillcolor="#F3F4F6", label="S14 Users\n(search, deactivate, reactivate)"];
+S15 [shape=box, style="filled", fillcolor="#F3F4F6", label="S15 AI quality\n(group by prompt, domain, language)"];
+aC [shape=diamond, style="filled", fillcolor="#E5E7EB", label="Confirm\naction?"];
+a9 [shape=doublecircle, label="", width=0.2, style=filled, fillcolor="#111827"];
+a0 -> aL -> S13; S13 -> S14; S13 -> S15; S14 -> aC; aC -> S14 [label="Yes: status updated", constraint=false]; aC -> a9 [label="No"]; S15 -> a9;
+}
+d2 -> S13 [label="Yes: Admin", lhead=cluster_admin, style=dashed];
+}
