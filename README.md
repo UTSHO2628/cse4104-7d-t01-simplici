@@ -5,7 +5,7 @@
 CSE 4104 Software Development III | Northern University of Business and Technology, Khulna  
 Instructor: Md. Riaz Mahmud, Assistant Professor, Department of CSE
 
-> Status: Week 04 (system design done: architecture, ER diagram, use case, activity diagrams, API design, AI workflow). Code scaffolding starts in Week 06.
+> Status: Week 05 (UI/UX design and development plan done). Code scaffolding starts in Week 06.
 
 ## Team Information
 
@@ -98,6 +98,8 @@ flowchart LR
 | 03 | SRS, Use Case Diagram, ER Diagram, Architecture Diagram | `documentation/week-03/` |
 | 04 | System Design Document, API Structure | `documentation/week-04/` |
 | 04 | Individual diagrams (architecture, ER, use case, activity, AI workflow) | `diagrams/` |
+| 05 | UI/UX Design Document (wireframes, user flow, roadmap, task distribution, stack) | `documentation/week-05/` |
+| 05 | Wireframes, user flow, colour palette | `design/` |
 
 Editable diagram sources are in `documentation/week-03/diagram-sources/` (draw.io, DBML) and `diagrams/sources/` (Graphviz DOT). The database schema for dbdiagram.io is in `database/schema.dbml`.
 
@@ -123,39 +125,63 @@ frontend/        React (Vite) application
 backend/         Node.js and Express API
 ai/              Prompt templates and JSON schemas
 database/        Schema (schema.dbml), migrations, seed data
-documentation/   Weekly documents (week-02, week-03, week-04, ...)
+documentation/   Weekly documents (week-02 to week-05, ...)
 diagrams/        Architecture, ER, use case, activity and AI workflow diagrams (PDF and sources)
+design/          Wireframes (SVG, PNG, PDF), user flow, colour palette
 screenshots/     UI screenshots for README and reports
 presentation/    Slides and demo material
 testing/         Test cases, Postman collection, AI test set
 ```
 
-## Installation Instructions
+## Project Setup
 
-Planned commands (code scaffolding is added in Weeks 06 and 07):
+Backend and frontend code is added from Week 06. These are the setup steps every team member follows.
 
-```bash
-git clone https://github.com/UTSHO2628/cse4104-7d-t01-simplici.git
-cd cse4104-7d-t01-simplici
+**Requirements**
+- Git, Node.js (current LTS) with npm, VS Code, Postman
+- Accounts: GitHub, Supabase, Google AI Studio (Gemini API key). Render and Vercel are used for deployment in Week 11.
 
-# Backend
-cd backend && cp .env.example .env   # fill in your own values
-npm install && npm run dev
+**Steps**
+1. Clone the repository and open it in VS Code.
+   ```bash
+   git clone https://github.com/UTSHO2628/cse4104-7d-t01-simplici.git
+   cd cse4104-7d-t01-simplici
+   ```
+2. Create the environment files from the examples and fill in your own values.
+   ```bash
+   cp backend/.env.example backend/.env
+   cp frontend/.env.example frontend/.env
+   ```
+   Backend variables: `PORT`, `CLIENT_ORIGIN`, `DATABASE_URL`, `JWT_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `MAX_FILE_MB`, `MAX_PAGES`. Frontend variable: `VITE_API_BASE_URL`.
+3. Database: create a Supabase project, run the SQL migrations generated from `database/schema.dbml`, then load the dummy seed data (Week 06).
+4. Start the backend and check `http://localhost:5000/api/v1/health`.
+   ```bash
+   cd backend && npm install && npm run dev
+   ```
+5. Start the frontend (new terminal) and open `http://localhost:5173`.
+   ```bash
+   cd frontend && npm install && npm run dev
+   ```
 
-# Frontend (new terminal)
-cd frontend && cp .env.example .env
-npm install && npm run dev
-```
-
-Never commit `.env` files or API keys.
+Never commit `.env` files or API keys. Use dummy documents only; never real private or medical records.
 
 ## Deployment Link
 
 To be added in Week 11.
 
-## Screenshots
+## UI Design (Wireframes)
 
-To be added from Week 05 (Figma designs) and Week 07 (running UI).
+Wireframes of 17 screens, drawn with the colour palette of the final interface, are in `design/wireframes/`. Examples:
+
+| Dashboard | Result (split view) |
+|---|---|
+| ![Dashboard](design/wireframes/png/04_dashboard.png) | ![Result](design/wireframes/png/07_result.png) |
+
+| Chat with document | Admin: AI quality |
+|---|---|
+| ![Chat](design/wireframes/png/08_chat.png) | ![AI quality](design/wireframes/png/15_admin_quality.png) |
+
+Screenshots of the running application are added from Week 07.
 
 ## Team Workflow
 
@@ -163,6 +189,28 @@ To be added from Week 05 (Figma designs) and Week 07 (running UI).
 - No direct pushes to `main`. Use pull requests with at least one reviewer.
 - Commit messages are meaningful, for example `Added JWT authentication`. See `CONTRIBUTING.md`.
 
-## Roadmap
+## Development Roadmap
 
-See `documentation/week-02/CSE4104-7D-T01_ProjectPlan.pdf`.
+| Week | Work | Responsible |
+|---|---|---|
+| 05 | UI/UX design, user flow, roadmap, task distribution (done) | Madhurjoo, all review |
+| 06 | Scaffolding, database schema, authentication and upload API | Utsho, Amena, Methun |
+| 07 | Frontend pages and API integration | Madhurjoo, Methun |
+| 08 | AI pipeline: extraction, prompts, Gemini client, grounded chat | Utsho, Methun, Madhurjoo |
+| 09 | Feature completion: verification, alerts, glossary, split view, export, share, admin; MVP freeze | All |
+| 10 | Testing and debugging | All |
+| 11 | Deployment (Vercel, Render, Supabase) | Utsho, Methun |
+| 12 | Documentation | All |
+| 13 | Presentation preparation | All |
+| 14 | Final presentation and viva | All |
+
+## Team Responsibilities
+
+| Member | Role | Branch | Main modules |
+|---|---|---|---|
+| Utsho Kumar Dey | Team Leader, AI Integration Lead | `ai-integration` | Scaffolding, AI pipeline, evidence verification, deployment |
+| Md. Adnun Ahemed Methun | Backend Developer | `backend` | Authentication, upload, chat, share, export and admin APIs |
+| Madhurjoo Dam | Frontend Developer, UI/UX Designer | `frontend` | Wireframes, all React pages, split view, charts |
+| Mst Amena Akter Akhi | Database Developer | `development` | Schema, migrations, analytics queries, test data |
+
+Details: `documentation/week-05/CSE4104-7D-T01_UIDesign.pdf` and `documentation/week-02/CSE4104-7D-T01_ProjectPlan.pdf`.
