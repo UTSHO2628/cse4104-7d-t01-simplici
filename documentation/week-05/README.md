@@ -1,1 +1,216 @@
-Week 05 documents
+# SimpliCI
+
+**An AI-Based Intelligent Platform for Simplifying Complex Information**
+
+CSE 4104 Software Development III | Northern University of Business and Technology, Khulna  
+Instructor: Md. Riaz Mahmud, Assistant Professor, Department of CSE
+
+> Status: Week 05 (UI/UX design and development plan done). Code scaffolding starts in Week 06.
+
+## Team Information
+
+| Item | Details |
+|---|---|
+| Team Name | CSE4104-7D-T01 |
+| Section | 7D |
+| Project Title | SimpliCI: An AI-Based Intelligent Platform for Simplifying Complex Information |
+| Team Leader | Utsho Kumar Dey |
+
+| No. | Name | Student ID | Role |
+|---|---|---|---|
+| 1 | Utsho Kumar Dey | 11230321321 | Team Leader, architecture, AI Integration Lead, GitHub, weekly reports |
+| 2 | Md. Adnun Ahemed Methun | 11230321315 | Backend Developer |
+| 3 | Madhurjoo Dam | 11230321347 | Frontend Developer |
+| 4 | Mst Amena Akter Akhi | 11230321322 | Database Developer |
+
+## Project Description
+
+Students, patients and citizens regularly receive documents they cannot easily understand: research papers, medical reports, policies and official notices. They are long, technical and usually in formal English.
+
+SimpliCI lets a user upload a PDF or image, or paste text. The AI converts it into a simple explanation in **Bangla or English** at a chosen **reading level**. The user can then ask questions that are answered **only from the document**, with page citations. The backend checks the quoted evidence against the real document text before showing an answer.
+
+SimpliCI explains documents. It does not give medical, legal or financial advice. Only dummy documents are used for development and testing.
+
+## Objectives
+
+- Simplify PDF files, images and pasted text into Bangla or English at a selectable reading level
+- Provide domain-aware simplification for Academic, Medical Report and Policy or Notice documents
+- Answer questions only from the uploaded document, with page citations and a clear "not found" response
+- Reduce made-up answers by checking the AI's quoted evidence against the source text
+- Help users act on a document by extracting deadlines, amounts, obligations and warnings
+- Collect feedback and give admins visibility into usage and AI quality
+- Deliver a complete, tested, deployed and documented system within one semester
+
+## Features
+
+**Core platform (MVP)**
+- [ ] F1 Registration and login (JWT, bcrypt), roles: User and Admin
+- [ ] F2 Document input: PDF upload, image upload, pasted text
+- [ ] F3 Simplification modes: summary, simple explanation, key terms glossary, action items
+- [ ] F4 Language (Bangla or English) and reading level (Beginner or University)
+- [ ] F5 Domain presets: Academic, Medical Report, Policy or Notice
+- [ ] F6 Chat with document: grounded answers, page citations, "not found" response
+- [ ] F7 History dashboard with thumbs up or down feedback
+- [ ] F8 Admin dashboard: users, usage, feedback
+
+**Differentiators**
+- [ ] W1 Evidence verification (cited quote is checked against the source page)
+- [ ] W2 Split-view reader with source highlighting
+- [ ] W3 Smart Alerts: deadlines, amounts, obligations, warnings
+- [ ] W4 Hover glossary for key terms
+- [ ] W5 Read aloud in Bangla or English
+- [ ] W6 Export to PDF and read-only share link
+- [ ] W7 Privacy controls: delete document and data
+- [ ] W8 AI quality analytics for admins
+
+**Stretch (one, decided at Week 09):** multi-document search with pgvector RAG, or quiz and viva practice.
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React (Vite), Tailwind CSS, react-pdf, Recharts |
+| Backend | Node.js, Express.js, Zod, Multer, Helmet |
+| Database | PostgreSQL on Supabase (Postgres and Storage only) |
+| Authentication | Custom JWT with bcrypt |
+| AI | Google Gemini API (model set in `GEMINI_MODEL`), pdf-parse or pdfjs-dist, Gemini vision for scans |
+| Deployment | Vercel (frontend), Render (backend), Supabase |
+| Tools | GitHub, Postman, Figma, draw.io, dbdiagram.io |
+
+## AI Workflow
+
+```mermaid
+flowchart LR
+  A[Upload PDF, image or text] --> B[Extract text page by page]
+  B --> C[Build prompt: domain, level, language]
+  C --> D[Gemini returns structured JSON]
+  D --> E[Validate JSON schema]
+  E --> F[Verify evidence against source page]
+  F --> G[(PostgreSQL)]
+  G --> H[React UI]
+```
+
+## Documentation
+
+| Week | Document | Location |
+|---|---|---|
+| 02 | Proposal, Team Information Sheet, Project Plan | `documentation/week-02/` |
+| 03 | SRS, Use Case Diagram, ER Diagram, Architecture Diagram | `documentation/week-03/` |
+| 04 | System Design Document, API Structure | `documentation/week-04/` |
+| 04 | Individual diagrams (architecture, ER, use case, activity, AI workflow) | `diagrams/` |
+| 05 | UI/UX Design Document (wireframes, user flow, roadmap, task distribution, stack) | `documentation/week-05/` |
+| 05 | Wireframes, user flow, colour palette | `design/` |
+
+Editable diagram sources are in `documentation/week-03/diagram-sources/` (draw.io, DBML) and `diagrams/sources/` (Graphviz DOT). The database schema for dbdiagram.io is in `database/schema.dbml`.
+
+## API Overview
+
+REST API under `/api/v1`, JWT in the `Authorization: Bearer` header. Full specification: `documentation/week-04/CSE4104-7D-T01_APIStructure.pdf`. Design overview: `documentation/week-04/CSE4104-7D-T01_SystemDesign.pdf`.
+
+| Group | Endpoints |
+|---|---|
+| Auth and profile | `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET/PATCH/DELETE /users/me`, `POST /users/me/password` |
+| Documents | `POST /documents`, `GET /documents`, `GET/DELETE /documents/:id`, `GET /documents/:id/pages`, `GET /documents/:id/file` |
+| Simplification | `POST/GET /documents/:id/simplifications`, `GET /simplifications/:id`, `GET /simplifications/:id/export` |
+| Chat | `POST/GET/DELETE /documents/:id/chat` |
+| Feedback | `POST /feedback` |
+| Sharing | `POST/GET /simplifications/:id/share-links`, `DELETE /share-links/:id`, `GET /shared/:token` |
+| Admin | `GET /admin/stats`, `/admin/feedback/summary`, `/admin/ai-quality`, `/admin/feedback`, `/admin/users`, `PATCH /admin/users/:id` |
+| System | `GET /health` |
+
+## Repository Structure
+
+```
+frontend/        React (Vite) application
+backend/         Node.js and Express API
+ai/              Prompt templates and JSON schemas
+database/        Schema (schema.dbml), migrations, seed data
+documentation/   Weekly documents (week-02 to week-05, ...)
+diagrams/        Architecture, ER, use case, activity and AI workflow diagrams (PDF and sources)
+design/          Wireframes (SVG, PNG, PDF), user flow, colour palette
+screenshots/     UI screenshots for README and reports
+presentation/    Slides and demo material
+testing/         Test cases, Postman collection, AI test set
+```
+
+## Project Setup
+
+Backend and frontend code is added from Week 06. These are the setup steps every team member follows.
+
+**Requirements**
+- Git, Node.js (current LTS) with npm, VS Code, Postman
+- Accounts: GitHub, Supabase, Google AI Studio (Gemini API key). Render and Vercel are used for deployment in Week 11.
+
+**Steps**
+1. Clone the repository and open it in VS Code.
+   ```bash
+   git clone https://github.com/UTSHO2628/cse4104-7d-t01-simplici.git
+   cd cse4104-7d-t01-simplici
+   ```
+2. Create the environment files from the examples and fill in your own values.
+   ```bash
+   cp backend/.env.example backend/.env
+   cp frontend/.env.example frontend/.env
+   ```
+   Backend variables: `PORT`, `CLIENT_ORIGIN`, `DATABASE_URL`, `JWT_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `MAX_FILE_MB`, `MAX_PAGES`. Frontend variable: `VITE_API_BASE_URL`.
+3. Database: create a Supabase project, run the SQL migrations generated from `database/schema.dbml`, then load the dummy seed data (Week 06).
+4. Start the backend and check `http://localhost:5000/api/v1/health`.
+   ```bash
+   cd backend && npm install && npm run dev
+   ```
+5. Start the frontend (new terminal) and open `http://localhost:5173`.
+   ```bash
+   cd frontend && npm install && npm run dev
+   ```
+
+Never commit `.env` files or API keys. Use dummy documents only; never real private or medical records.
+
+## Deployment Link
+
+To be added in Week 11.
+
+## UI Design (Wireframes)
+
+Wireframes of 17 screens, drawn with the colour palette of the final interface, are in `design/wireframes/`. Examples:
+
+| Dashboard | Result (split view) |
+|---|---|
+| ![Dashboard](design/wireframes/png/04_dashboard.png) | ![Result](design/wireframes/png/07_result.png) |
+
+| Chat with document | Admin: AI quality |
+|---|---|
+| ![Chat](design/wireframes/png/08_chat.png) | ![AI quality](design/wireframes/png/15_admin_quality.png) |
+
+Screenshots of the running application are added from Week 07.
+
+## Team Workflow
+
+- Branches: `main` (stable), `development`, `frontend`, `backend`, `ai-integration`
+- No direct pushes to `main`. Use pull requests with at least one reviewer.
+- Commit messages are meaningful, for example `Added JWT authentication`. See `CONTRIBUTING.md`.
+
+## Development Roadmap
+
+| Week | Work | Responsible |
+|---|---|---|
+| 05 | UI/UX design, user flow, roadmap, task distribution (done) | Madhurjoo, all review |
+| 06 | Scaffolding, database schema, authentication and upload API | Utsho, Amena, Methun |
+| 07 | Frontend pages and API integration | Madhurjoo, Methun |
+| 08 | AI pipeline: extraction, prompts, Gemini client, grounded chat | Utsho, Methun, Madhurjoo |
+| 09 | Feature completion: verification, alerts, glossary, split view, export, share, admin; MVP freeze | All |
+| 10 | Testing and debugging | All |
+| 11 | Deployment (Vercel, Render, Supabase) | Utsho, Methun |
+| 12 | Documentation | All |
+| 13 | Presentation preparation | All |
+| 14 | Final presentation and viva | All |
+
+## Team Responsibilities
+
+| Member | Role | Branch | Main modules |
+|---|---|---|---|
+| Utsho Kumar Dey | Team Leader, AI Integration Lead | `ai-integration` | Scaffolding, AI pipeline, evidence verification, deployment |
+| Md. Adnun Ahemed Methun | Backend Developer | `backend` | Authentication, upload, chat, share, export and admin APIs |
+| Madhurjoo Dam | Frontend Developer, UI/UX Designer | `frontend` | Wireframes, all React pages, split view, charts |
+| Mst Amena Akter Akhi | Database Developer | `development` | Schema, migrations, analytics queries, test data |
+
+Details: `documentation/week-05/CSE4104-7D-T01_UIDesign.pdf` and `documentation/week-02/CSE4104-7D-T01_ProjectPlan.pdf`.
