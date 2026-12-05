@@ -5,7 +5,7 @@
 CSE 4104 Software Development III | Northern University of Business and Technology, Khulna  
 Instructor: Md. Riaz Mahmud, Assistant Professor, Department of CSE
 
-> Status: Week 05 (UI/UX design and development plan done). Code scaffolding starts in Week 06.
+> Status: Week 05 (UI/UX design and development plan done). Code scaffolding starts in Week 06
 
 ## Team Information
 
