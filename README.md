@@ -5,7 +5,7 @@
 CSE 4104 Software Development III | Northern University of Business and Technology, Khulna  
 Instructor: Md. Riaz Mahmud, Assistant Professor, Department of CSE
 
-> Status: Week 05 (UI/UX design and development plan done). Code scaffolding starts in Week 06
+> Status: Week 06 (backend and database foundation done). Frontend integration starts in Week 07, the AI pipeline in Week 08.
 
 ## Team Information
 
@@ -44,7 +44,7 @@ SimpliCI explains documents. It does not give medical, legal or financial advice
 ## Features
 
 **Core platform (MVP)**
-- [ ] F1 Registration and login (JWT, bcrypt), roles: User and Admin
+- [x] F1 Registration and login (JWT, bcrypt), roles: User and Admin (backend done in Week 06)
 - [ ] F2 Document input: PDF upload, image upload, pasted text
 - [ ] F3 Simplification modes: summary, simple explanation, key terms glossary, action items
 - [ ] F4 Language (Bangla or English) and reading level (Beginner or University)
@@ -100,42 +100,47 @@ flowchart LR
 | 04 | Individual diagrams (architecture, ER, use case, activity, AI workflow) | `diagrams/` |
 | 05 | UI/UX Design Document (wireframes, user flow, roadmap, task distribution, stack) | `documentation/week-05/` |
 | 05 | Wireframes, user flow, colour palette | `design/` |
+| 06 | Backend Progress Report, Database Design | `documentation/week-06/` |
+| 06 | Postman collection and sample file | `postman/` |
 
 Editable diagram sources are in `documentation/week-03/diagram-sources/` (draw.io, DBML) and `diagrams/sources/` (Graphviz DOT). The database schema for dbdiagram.io is in `database/schema.dbml`.
 
 ## API Overview
 
-REST API under `/api/v1`, JWT in the `Authorization: Bearer` header. Full specification: `documentation/week-04/CSE4104-7D-T01_APIStructure.pdf`. Design overview: `documentation/week-04/CSE4104-7D-T01_SystemDesign.pdf`.
+REST API under `/api/v1`, JWT in the `Authorization: Bearer` header. Full specification: `documentation/week-04/CSE4104-7D-T01_APIStructure.pdf`. Design overview: `documentation/week-04/CSE4104-7D-T01_SystemDesign.pdf`. Backend details: `backend/README.md`.
+
+**Implemented in Week 06: 17 of the 32 planned endpoints** (auth, users, documents, admin users and stats, health). The rest are planned for Weeks 08 and 09.
 
 | Group | Endpoints |
 |---|---|
-| Auth and profile | `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET/PATCH/DELETE /users/me`, `POST /users/me/password` |
-| Documents | `POST /documents`, `GET /documents`, `GET/DELETE /documents/:id`, `GET /documents/:id/pages`, `GET /documents/:id/file` |
+| Auth and profile (done) | `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET/PATCH/DELETE /users/me`, `POST /users/me/password` |
+| Documents (done) | `POST /documents`, `GET /documents`, `GET/DELETE /documents/:id`, `GET /documents/:id/pages`, `GET /documents/:id/file` |
 | Simplification | `POST/GET /documents/:id/simplifications`, `GET /simplifications/:id`, `GET /simplifications/:id/export` |
 | Chat | `POST/GET/DELETE /documents/:id/chat` |
 | Feedback | `POST /feedback` |
 | Sharing | `POST/GET /simplifications/:id/share-links`, `DELETE /share-links/:id`, `GET /shared/:token` |
-| Admin | `GET /admin/stats`, `/admin/feedback/summary`, `/admin/ai-quality`, `/admin/feedback`, `/admin/users`, `PATCH /admin/users/:id` |
-| System | `GET /health` |
+| Admin | `GET /admin/stats` (done), `/admin/feedback/summary`, `/admin/ai-quality`, `/admin/feedback`, `GET /admin/users` (done), `PATCH /admin/users/:id` (done) |
+| System (done) | `GET /health` |
 
 ## Repository Structure
 
 ```
 frontend/        React (Vite) application
-backend/         Node.js and Express API
+backend/         Node.js and Express API (Week 06)
 ai/              Prompt templates and JSON schemas
-database/        Schema (schema.dbml), migrations, seed data
-documentation/   Weekly documents (week-02 to week-05, ...)
+database/        Schema (schema.dbml), SQL migrations, seed data
+documentation/   Weekly documents (week-02 to week-06, ...)
 diagrams/        Architecture, ER, use case, activity and AI workflow diagrams (PDF and sources)
 design/          Wireframes (SVG, PNG, PDF), user flow, colour palette
 screenshots/     UI screenshots for README and reports
 presentation/    Slides and demo material
-testing/         Test cases, Postman collection, AI test set
+postman/         Postman collection, environment and sample file
+testing/         Test cases and AI test set
 ```
 
 ## Project Setup
 
-Backend and frontend code is added from Week 06. These are the setup steps every team member follows.
+The backend is available from Week 06. The frontend is added in Week 07. These are the setup steps every team member follows.
 
 **Requirements**
 - Git, Node.js (current LTS) with npm, VS Code, Postman
@@ -147,21 +152,27 @@ Backend and frontend code is added from Week 06. These are the setup steps every
    git clone https://github.com/UTSHO2628/cse4104-7d-t01-simplici.git
    cd cse4104-7d-t01-simplici
    ```
-2. Create the environment files from the examples and fill in your own values.
+2. Create the backend environment file from the example and fill in your own values (details in `backend/README.md`).
    ```bash
    cp backend/.env.example backend/.env
-   cp frontend/.env.example frontend/.env
    ```
-   Backend variables: `PORT`, `CLIENT_ORIGIN`, `DATABASE_URL`, `JWT_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `MAX_FILE_MB`, `MAX_PAGES`. Frontend variable: `VITE_API_BASE_URL`.
-3. Database: create a Supabase project, run the SQL migrations generated from `database/schema.dbml`, then load the dummy seed data (Week 06).
+   Backend variables: `PORT`, `CLIENT_ORIGIN`, `DATABASE_URL`, `DATABASE_SSL`, `JWT_SECRET`, `STORAGE_DRIVER`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `MAX_FILE_MB`, `MAX_PAGES`. The frontend file `frontend/.env` (`VITE_API_BASE_URL`) is added in Week 07.
+3. Database: create a Supabase project (or use a local PostgreSQL), put its connection string in `DATABASE_URL`, then create the tables and load the dummy data.
+   ```bash
+   cd backend && npm install
+   npm run migrate
+   npm run seed
+   ```
 4. Start the backend and check `http://localhost:5000/api/v1/health`.
    ```bash
-   cd backend && npm install && npm run dev
+   npm run dev
    ```
-5. Start the frontend (new terminal) and open `http://localhost:5173`.
+5. Run the automated tests (58 tests, no database setup needed).
    ```bash
-   cd frontend && npm install && npm run dev
+   npm test
    ```
+6. Test the API with Postman: import `postman/CSE4104-7D-T01_APICollection.json`, set `baseUrl` if needed and run the collection.
+7. Frontend (from Week 07): `cd frontend && npm install && npm run dev`, then open `http://localhost:5173`.
 
 Never commit `.env` files or API keys. Use dummy documents only; never real private or medical records.
 
@@ -194,7 +205,7 @@ Screenshots of the running application are added from Week 07.
 | Week | Work | Responsible |
 |---|---|---|
 | 05 | UI/UX design, user flow, roadmap, task distribution (done) | Madhurjoo, all review |
-| 06 | Scaffolding, database schema, authentication and upload API | Utsho, Amena, Methun |
+| 06 | Scaffolding, database schema, authentication and upload API (done) | Utsho, Amena, Methun |
 | 07 | Frontend pages and API integration | Madhurjoo, Methun |
 | 08 | AI pipeline: extraction, prompts, Gemini client, grounded chat | Utsho, Methun, Madhurjoo |
 | 09 | Feature completion: verification, alerts, glossary, split view, export, share, admin; MVP freeze | All |
