@@ -99,7 +99,7 @@ flowchart LR
 | 04 | System Design Document, API Structure | `documentation/week-04/` |
 | 04 | Individual diagrams (architecture, ER, use case, activity, AI workflow) | `diagrams/` |
 | 05 | UI/UX Design Document (wireframes, user flow, roadmap, task distribution, stack) | `documentation/week-05/` |
-| 05 | Wireframes, user flow, colour palette | `design/` |
+| 05 | Wireframes, user flow, colour palette | `documentation/week-05/design/`, `design/` |
 | 06 | Backend Progress Report, Database Design | `documentation/week-06/` |
 | 06 | Postman collection and sample file | `postman/` |
 | 07 | Frontend Progress Report, UI Screenshots | `documentation/week-07/` |
@@ -134,7 +134,7 @@ ai/              Prompt templates and JSON schemas
 database/        Schema (schema.dbml), SQL migrations, seed data
 documentation/   Weekly documents (week-02 to week-06, ...)
 diagrams/        Architecture, ER, use case, activity and AI workflow diagrams (PDF and sources)
-design/          Wireframes (SVG, PNG, PDF), user flow, colour palette
+design/          User flow and colour palette (wireframes: documentation/week-05/design/)
 screenshots/     UI screenshots for README and reports
 presentation/    Slides and demo material
 postman/         Postman collection, environment and sample file
@@ -193,15 +193,15 @@ To be added in Week 11.
 
 ## UI Design (Wireframes)
 
-Wireframes of 17 screens, drawn with the colour palette of the final interface, are in `design/wireframes/`. Examples:
+Wireframes of 17 screens, drawn with the colour palette of the final interface, are in `documentation/week-05/design/wireframes/`. Examples:
 
 | Dashboard | Result (split view) |
 |---|---|
-| ![Dashboard](design/wireframes/png/04_dashboard.png) | ![Result](design/wireframes/png/07_result.png) |
+| ![Dashboard](documentation/week-05/design/wireframes/png/04_dashboard.png) | ![Result](documentation/week-05/design/wireframes/png/07_result.png) |
 
 | Chat with document | Admin: AI quality |
 |---|---|
-| ![Chat](design/wireframes/png/08_chat.png) | ![AI quality](design/wireframes/png/15_admin_quality.png) |
+| ![Chat](documentation/week-05/design/wireframes/png/08_chat.png) | ![AI quality](documentation/week-05/design/wireframes/png/15_admin_quality.png) |
 
 ## Running Application (Week 07)
 
