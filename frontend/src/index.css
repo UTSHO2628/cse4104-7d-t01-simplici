@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Colour palette of the Week 05 design system (design/design-system/color-palette.png) */
+@theme {
+  --font-sans: "Inter Variable", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #0b3d91;
+  --color-primary-dark: #072a66;
+  --color-primary-50: #e8eefa;
+  --color-primary-100: #d3def4;
+  --color-ink: #111827;
+  --color-muted: #6b7280;
+  --color-line: #d1d5db;
+  --color-surface: #f3f4f6;
+  --color-page: #f5f7fb;
+  --color-success: #15803d;
+  --color-success-50: #e8f5ec;
+  --color-warning: #b45309;
+  --color-warning-50: #fdf3e4;
+  --color-danger: #b91c1c;
+  --color-danger-50: #fbeaea;
+  --color-ai: #6d28d9;
+  --color-ai-50: #f1eafd;
+
+  /* Domain colours used in the wireframes */
+  --color-academic: #1d4ed8;
+  --color-academic-50: #e7eefc;
+  --color-medical: #0f766e;
+  --color-medical-50: #e3f4f2;
+  --color-policy: #4338ca;
+  --color-policy-50: #ebeafb;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-page text-ink antialiased;
+  }
+  /* Bangla text needs a little more line height */
+  html[lang="bn"] body {
+    line-height: 1.65;
+  }
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-primary) 45%, transparent);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(17 24 39 / 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
