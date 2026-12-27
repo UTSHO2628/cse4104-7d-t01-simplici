@@ -5,7 +5,7 @@
 CSE 4104 Software Development III | Northern University of Business and Technology, Khulna  
 Instructor: Md. Riaz Mahmud, Assistant Professor, Department of CSE
 
-> Status: Week 06 (backend and database foundation done). Frontend integration starts in Week 07, the AI pipeline in Week 08.
+> Status: Week 07 (React frontend connected to the backend: all 17 API endpoints, authentication flow, Bangla and English interface). The AI pipeline starts in Week 08.
 
 ## Team Information
 
@@ -44,8 +44,8 @@ SimpliCI explains documents. It does not give medical, legal or financial advice
 ## Features
 
 **Core platform (MVP)**
-- [x] F1 Registration and login (JWT, bcrypt), roles: User and Admin (backend done in Week 06)
-- [ ] F2 Document input: PDF upload, image upload, pasted text
+- [x] F1 Registration and login (JWT, bcrypt), roles: User and Admin (backend Week 06, frontend Week 07)
+- [x] F2 Document input: PDF upload, image upload, pasted text (upload Week 06 and 07; text extraction from PDF and images in Week 08)
 - [ ] F3 Simplification modes: summary, simple explanation, key terms glossary, action items
 - [ ] F4 Language (Bangla or English) and reading level (Beginner or University)
 - [ ] F5 Domain presets: Academic, Medical Report, Policy or Notice
@@ -60,7 +60,7 @@ SimpliCI explains documents. It does not give medical, legal or financial advice
 - [ ] W4 Hover glossary for key terms
 - [ ] W5 Read aloud in Bangla or English
 - [ ] W6 Export to PDF and read-only share link
-- [ ] W7 Privacy controls: delete document and data
+- [x] W7 Privacy controls: delete document and data (Week 07)
 - [ ] W8 AI quality analytics for admins
 
 **Stretch (one, decided at Week 09):** multi-document search with pgvector RAG, or quiz and viva practice.
@@ -69,7 +69,7 @@ SimpliCI explains documents. It does not give medical, legal or financial advice
 
 | Layer | Technology |
 |---|---|
-| Frontend | React (Vite), Tailwind CSS, react-pdf, Recharts |
+| Frontend | React (Vite), Tailwind CSS, React Router, Axios, Recharts |
 | Backend | Node.js, Express.js, Zod, Multer, Helmet |
 | Database | PostgreSQL on Supabase (Postgres and Storage only) |
 | Authentication | Custom JWT with bcrypt |
@@ -102,6 +102,9 @@ flowchart LR
 | 05 | Wireframes, user flow, colour palette | `design/` |
 | 06 | Backend Progress Report, Database Design | `documentation/week-06/` |
 | 06 | Postman collection and sample file | `postman/` |
+| 07 | Frontend Progress Report, UI Screenshots | `documentation/week-07/` |
+| 07 | Screenshots of the running application (desktop, tablet, mobile) | `screenshots/week-07/` |
+| 07 | Frontend end-to-end test and sample documents | `testing/` |
 
 Editable diagram sources are in `documentation/week-03/diagram-sources/` (draw.io, DBML) and `diagrams/sources/` (Graphviz DOT). The database schema for dbdiagram.io is in `database/schema.dbml`.
 
@@ -109,7 +112,7 @@ Editable diagram sources are in `documentation/week-03/diagram-sources/` (draw.i
 
 REST API under `/api/v1`, JWT in the `Authorization: Bearer` header. Full specification: `documentation/week-04/CSE4104-7D-T01_APIStructure.pdf`. Design overview: `documentation/week-04/CSE4104-7D-T01_SystemDesign.pdf`. Backend details: `backend/README.md`.
 
-**Implemented in Week 06: 17 of the 32 planned endpoints** (auth, users, documents, admin users and stats, health). The rest are planned for Weeks 08 and 09.
+**Implemented in Week 06: 17 of the 32 planned endpoints** (auth, users, documents, admin users and stats, health). **Since Week 07 the frontend uses all 17 of them** (details: `frontend/README.md`). The rest are planned for Weeks 08 and 09.
 
 | Group | Endpoints |
 |---|---|
@@ -125,7 +128,7 @@ REST API under `/api/v1`, JWT in the `Authorization: Bearer` header. Full specif
 ## Repository Structure
 
 ```
-frontend/        React (Vite) application
+frontend/        React (Vite) application (Week 07)
 backend/         Node.js and Express API (Week 06)
 ai/              Prompt templates and JSON schemas
 database/        Schema (schema.dbml), SQL migrations, seed data
@@ -135,12 +138,12 @@ design/          Wireframes (SVG, PNG, PDF), user flow, colour palette
 screenshots/     UI screenshots for README and reports
 presentation/    Slides and demo material
 postman/         Postman collection, environment and sample file
-testing/         Test cases and AI test set
+testing/         Frontend end-to-end test, sample documents; later test cases and AI test set
 ```
 
 ## Project Setup
 
-The backend is available from Week 06. The frontend is added in Week 07. These are the setup steps every team member follows.
+The backend is available from Week 06 and the frontend from Week 07. These are the setup steps every team member follows.
 
 **Requirements**
 - Git, Node.js (current LTS) with npm, VS Code, Postman
@@ -156,7 +159,11 @@ The backend is available from Week 06. The frontend is added in Week 07. These a
    ```bash
    cp backend/.env.example backend/.env
    ```
-   Backend variables: `PORT`, `CLIENT_ORIGIN`, `DATABASE_URL`, `DATABASE_SSL`, `JWT_SECRET`, `STORAGE_DRIVER`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `MAX_FILE_MB`, `MAX_PAGES`. The frontend file `frontend/.env` (`VITE_API_BASE_URL`) is added in Week 07.
+   Backend variables: `PORT`, `CLIENT_ORIGIN`, `DATABASE_URL`, `DATABASE_SSL`, `JWT_SECRET`, `STORAGE_DRIVER`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `MAX_FILE_MB`, `MAX_PAGES`.
+   ```bash
+   cp frontend/.env.example frontend/.env
+   ```
+   Frontend variables: `VITE_API_BASE_URL` (for example `http://localhost:5000/api/v1`), `VITE_MAX_FILE_MB`, `VITE_MAX_TEXT_CHARS`.
 3. Database: create a Supabase project (or use a local PostgreSQL), put its connection string in `DATABASE_URL`, then create the tables and load the dummy data.
    ```bash
    cd backend && npm install
@@ -172,7 +179,11 @@ The backend is available from Week 06. The frontend is added in Week 07. These a
    npm test
    ```
 6. Test the API with Postman: import `postman/CSE4104-7D-T01_APICollection.json`, set `baseUrl` if needed and run the collection.
-7. Frontend (from Week 07): `cd frontend && npm install && npm run dev`, then open `http://localhost:5173`.
+7. Start the frontend in a second terminal and open `http://localhost:5173`. Dummy logins: `admin@simplici.test` / `Admin@12345`, `rahim@simplici.test` / `Password@123`.
+   ```bash
+   cd frontend && npm install && npm run dev
+   ```
+8. Run the frontend unit tests with `npm test` in `frontend/` (23 tests). The browser end-to-end test is described in `testing/e2e/README.md`.
 
 Never commit `.env` files or API keys. Use dummy documents only; never real private or medical records.
 
@@ -192,7 +203,17 @@ Wireframes of 17 screens, drawn with the colour palette of the final interface, 
 |---|---|
 | ![Chat](design/wireframes/png/08_chat.png) | ![AI quality](design/wireframes/png/15_admin_quality.png) |
 
-Screenshots of the running application are added from Week 07.
+## Running Application (Week 07)
+
+Screenshots of the React frontend working with the real backend. All 44 screenshots are in `screenshots/week-07/`.
+
+| Dashboard | Document (split view) |
+|---|---|
+| ![Dashboard](screenshots/week-07/04_dashboard.png) | ![Document](screenshots/week-07/06_document_pdf_split_view.png) |
+
+| Admin dashboard | Mobile |
+|---|---|
+| ![Admin dashboard](screenshots/week-07/14_admin_dashboard.png) | ![Mobile dashboard](screenshots/week-07/m03_dashboard.png) |
 
 ## Team Workflow
 
@@ -206,7 +227,7 @@ Screenshots of the running application are added from Week 07.
 |---|---|---|
 | 05 | UI/UX design, user flow, roadmap, task distribution (done) | Madhurjoo, all review |
 | 06 | Scaffolding, database schema, authentication and upload API (done) | Utsho, Amena, Methun |
-| 07 | Frontend pages and API integration | Madhurjoo, Methun |
+| 07 | Frontend pages and API integration (done) | Madhurjoo, Methun |
 | 08 | AI pipeline: extraction, prompts, Gemini client, grounded chat | Utsho, Methun, Madhurjoo |
 | 09 | Feature completion: verification, alerts, glossary, split view, export, share, admin; MVP freeze | All |
 | 10 | Testing and debugging | All |
